@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    background:url('tlo.jpg') center/cover no-repeat;
+    font-family:Arial;
+}
+
+button{
+    margin-bottom:40px;
+    font-size:24px;
+    padding:20px 40px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:12px;
+}
+</style>
+</head>
+<body>
+
+<button onclick="location.href='lucky.html'">
+Nakarm agamę
+</button>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:url('tlo.jpg') center/cover no-repeat;
+    font-family:Arial;
+    color:white;
+}
+
+#block{
+    font-size:80px;
+    animation:spin 2s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.box{
+    margin:20px;
+    padding:10px 20px;
+    background:rgba(0,0,0,0.6);
+    border-radius:10px;
+}
+
+button{
+    font-size:20px;
+    padding:15px 30px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<div id="block">🟨</div>
+
+<div class="box">
+🦗 40%<br>
+🪳 45%<br>
+🪱 15%
+</div>
+
+<button onclick="losuj()">Otwórz</button>
+
+<script>
+function losuj(){
+    let r = Math.random();
+    let wynik;
+
+    if(r < 0.40){
+        wynik = "cricket";
+    }
+    else if(r < 0.85){
+        wynik = "roach";
+    }
+    else{
+        wynik = "worm";
+    }
+
+    localStorage.setItem("wynik", wynik);
+    location.href="wynik.html";
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:url('tlo.jpg') center/cover no-repeat;
+    font-family:Arial;
+    color:white;
+    text-align:center;
+}
+
+button{
+    margin-top:20px;
+    font-size:20px;
+    padding:15px 30px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<h1 id="tekst"></h1>
+<button id="btn"></button>
+
+<script>
+let wynik = localStorage.getItem("wynik");
+let tekst = document.getElementById("tekst");
+let btn = document.getElementById("btn");
+
+let los = Math.random();
+
+if(wynik=="cricket"){
+    if(los < 0.7){
+        tekst.innerHTML="🦗 Agama zjadła! Hura!";
+        new Audio("https://www.soundjay.com/human/cheering-01.mp3").play();
+        btn.innerHTML="Jeszcze raz";
+        btn.onclick=()=>location.href="index.html";
+    }else{
+        tekst.innerHTML="Robak uciekł!";
+        btn.innerHTML="Spróbuj ponownie";
+        btn.onclick=()=>location.href="index.html";
+    }
+}
+
+if(wynik=="roach"){
+    if(los < 0.7){
+        tekst.innerHTML="🪳 Agama zjadła! Hura!";
+        new Audio("https://www.soundjay.com/human/cheering-01.mp3").play();
+        btn.innerHTML="Jeszcze raz";
+        btn.onclick=()=>location.href="index.html";
+    }else{
+        tekst.innerHTML="Robak uciekł!";
+        btn.innerHTML="Spróbuj ponownie";
+        btn.onclick=()=>location.href="index.html";
+    }
+}
+
+if(wynik=="worm"){
+    tekst.innerHTML="Agama nie jest głodna";
+    btn.innerHTML="Spróbuj ponownie";
+    btn.onclick=()=>location.href="index.html";
+}
+</script>
+
+</body>
+</html>
